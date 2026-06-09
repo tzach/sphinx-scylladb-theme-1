@@ -30,6 +30,10 @@ module.exports = {
           },
           noErrorOnMissing: true,
         },
+        {
+          from: paths.src + "/css/agora.css",
+          to: "css/agora.css",
+        },
       ],
     }),
 

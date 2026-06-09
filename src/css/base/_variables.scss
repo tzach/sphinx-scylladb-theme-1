@@ -1,52 +1,6 @@
 @use "sass:map";
 
-@mixin hex-to-rgb($hex, $property-name) {
-  $r: red($hex);
-  $g: green($hex);
-  $b: blue($hex);
-
-  // Set CSS custom property for the RGB value
-  #{$property-name}: #{$r}, #{$g}, #{$b};
-}
-
-$white: #FFFFFF;
-$gray-50: #F7FCFC;
-$gray-100: #EDF5F7;
-$gray-200: #D8E5EB;
-$gray-300: #C3D5DE;
-$gray-400: #AEC0CF;
-$gray-500: #95A7BA;
-$gray-600: #7B8BA2;
-$gray-700: #616D87;
-$gray-800: #4B546F;
-$gray-900: #383D57;
-$gray-950: #2F324B;
-$black: #23263B;
-$brand-teal: #57D1E5;
-$brand-blue: #326DE6;
-
-
-
-$primary: #42C4E6;
-$secondary: #3A2D55;
-$success: #77D464;
-$warning: #FFAB00;
-$info: #1976D2;
-$danger: #CE291F;
-
-$link-color: #3C4FE0;
-$text-muted: $gray-500;
-$text-color: $black;
-$border-color: $gray-300;
-$header-border: #4458A3;
-$bg-color: #FEFEFE;
-$well-bg: #F7F8F9;
-$navigation-bg: #F6F8FF;
-$card-bg: $white;
-$admonition: #6F7071;
-$alert-color: $gray-100;
-
-// Sizes Variables
+// ── Layout & Size SCSS Variables (used in SCSS interpolation) ──
 $spacer-0: 0;
 $spacer-3xs: 5px;
 $spacer-xxs: 8px;
@@ -57,8 +11,8 @@ $spacer-md: 52px;
 $spacer-lg: 83px;
 $spacer-xl: 134px;
 $border-width: 1px;
-$border-radius: $spacer-3xs; 
-$border-radius-md: $spacer-xxs; 
+$border-radius: $spacer-3xs;
+$border-radius-md: $spacer-xxs;
 
 $spacer-map: (
   0: $spacer-0,
@@ -88,21 +42,20 @@ $secondary-side-nav-width: 286px;
 $side-nav-width: 357px;
 $side-nav-width-collapsed: 0;
 
-
-// Breakpoint variables
+// ── Breakpoints ──
 $small: 0px;
 $medium: 640px;
 $large: 1042px;
 $xlarge: 1200px;
 $xxlarge: 1440px;
 
-// Font variables
-$font-base-family: "Roboto", sans-serif;
-
+// ── Font ──
+$font-base-family: "Roboto Flex", "Roboto", sans-serif;
 $font-md: 16px;
 $font-sm: 14px;
 $font-xs: 12px;
 
+// ── Brand Colors (SCSS) ──
 $brand-open-source: #4676DF;
 $brand-cloud: #57D1E5;
 $brand-enterprise: #3A2D55;
@@ -111,167 +64,157 @@ $brand-self-hosted: #3A2D55;
 $brand-colors: (
   open-source: (
     bg: $brand-open-source,
-    text: $white
+    text: #ffffff
   ),
   cloud: (
     bg: $brand-cloud,
-    text: $black
+    text: #23263B
   ),
   enterprise: (
     bg: $brand-enterprise,
-    text: $white
+    text: #ffffff
   ),
   self-hosted: (
     bg: $brand-self-hosted,
-    text: $white
+    text: #ffffff
   )
 );
 
 $product-title-height: $spacer-md;
 
+// ── Agora mixin compatibility ──
+@mixin hex-to-rgb($hex, $property-name) {
+  $r: red($hex);
+  $g: green($hex);
+  $b: blue($hex);
+  #{$property-name}: #{$r}, #{$g}, #{$b};
+}
+
+// ── CSS Custom Properties ──
+// Agora design tokens are imported first (in main.scss) and provide:
+//   --color-*, --text-*, --bg-*, --border-*, --status-*,
+//   --font-family, --font-mono, --type-*, --spacer-*, --radius-*, --border-w
+
 :root {
-    --white: #{$white};
-    --gray-50: #{$gray-50};
-    --gray-100: #{$gray-100};
-    --gray-200: #{$gray-200};
-    --gray-300: #{$gray-300};
-    --gray-400: #{$gray-400};
-    --gray-500: #{$gray-500};
-    --gray-600: #{$gray-600};
-    --gray-700: #{$gray-700};
-    --gray-800: #{$gray-800};
-    --gray-900: #{$gray-900};
-    --gray-950: #{$gray-950};
-    --black: #{$black};
-  
-    --primary: #{$primary};
-      @include hex-to-rgb($primary, --primary-rgb);
-    --secondary: #{$secondary};
-    --success: #{$success};
-    --info: #{$info};
-    --warning: #{$warning};
-    --danger: #{$danger};
-  
-    --link-color: #{$link-color};
-    --link-color-hover: #{$link-color};
-    --text-color: #{$black};
-    --code-color: #{$black};
-    --text-emphasis: #{$black};
-    --text-muted: #{$text-muted};
-    --border-color: #{$border-color};
-    --header-border: #{$header-border};
-    --alert-color: #{$alert-color};
-    
-    --bg-color: #{$bg-color};
-    --well-bg: #{$well-bg};
-    --navigation-bg: #{$navigation-bg};
-    --card-bg: var(--white);
-    --admonition: #{$admonition};
-    --scollbar-bg: #b3bac5;
-    --tooltip-bg : #{$gray-900};
+  // ── Sphinx bridge: map sphinx names → agora semantic tokens ──
+  --white: var(--color-white);
+  --black: var(--color-black);
 
-    --shadow-lg: 0px 4px 25px rgba(0, 0, 0, 0.15);
-    --border-width: #{$border-width};
-    --border-radius: #{$border-radius};
-    --border-radius-md: #{$border-radius-md};
-    --line-number: #5a7184;
-    --logo-url: "../img/logo-scylla-horizontal-color.svg";
+  // Legacy color shorthands
+  --primary: var(--color-primary-400);
+  --primary-rgb: 76, 125, 230;
+  --secondary: var(--color-secondary-800);
+  --success: var(--color-success-400);
+  --info: var(--color-info-500);
+  --warning: var(--color-warning-400);
+  --danger: var(--color-error-500);
 
-    --brand-product: #{$gray-200};
-    --brand-text: #{$gray-900};
-    --brand-open-source: #{$brand-open-source};
-    --brand-cloud: #{$brand-cloud};
-    --brand-enterprise: #{$brand-enterprise};
-    --brand-self-hosted: #{$brand-self-hosted};
+  // Link colors (agora provides --text-link / --text-link-hover)
+  --link-color: var(--text-link);
+  --link-color-hover: var(--text-link-hover);
 
-    --biel-primary-color: #{$link-color};
-    --biel-message-user-bg-color: var(--biel-message-biel-bg-color);
-    --biel-message-user-text-color: var(--biel-message-biel-text-color);
-    --biel-message-link-color: var(--link-color);
-    --biel-button-dark-bg-color: #{$link-color};
-    --biel-input-button-bg-color: #{$link-color};
-    --biel-input-button-hover-bg-color: var(--biel-input-button-bg-color);
-    --biel-button-border-radius: 4px;
-    --biel-button-padding: 12px 15px;
-    --biel-font-family: "Roboto", sans-serif;
-    --biel-search-filter-selected-bg-color: #{$link-color};
-    --biel-search-button-border-radius: #{$border-radius} !important;
-    --biel-search-button-padding: 8px 20px;
-    --biel-search-button-text-display: block !important;
-    --biel-search-button-icon-margin-right: 5px !important;
-    --biel-bot-content-z-index: 1001;
-    --biel-search-content-z-index: 1001;
-    --biel-search-body-max-height: 400px;
-    --biel-search-content-max-height: 90vh;
-    --biel-search-button-max-width: -webkit-fill-available;
+  // Code color
+  --code-color: var(--text-code);
+
+  // Backgrounds
+  --bg-color: var(--bg-page);
+  --well-bg: var(--bg-surface-alt);
+  --card-bg: var(--bg-surface);
+
+  // Navigation sidebar — override agora's transparent default
+  --navigation-bg: var(--bg-surface);
+
+  // Misc
+  --header-border: var(--color-secondary-500);
+  --alert-color: var(--bg-muted);
+  --admonition: var(--text-muted);
+  --scollbar-bg: var(--color-gray-400);
+  --tooltip-bg: var(--color-gray-900);
+
+  // Shadows & shape
+  --shadow-lg: 0px 4px 25px rgba(0, 0, 0, 0.15);
+  --border-radius: #{$border-radius};
+  --border-radius-md: #{$border-radius-md};
+  --line-number: var(--color-gray-500);
+
+  // Logo
+  --logo-url: "../img/logo-scylla-horizontal-color.svg";
+
+  // Brand
+  --brand-product: var(--color-gray-200);
+  --brand-text: var(--color-gray-900);
+  --brand-open-source: #{$brand-open-source};
+  --brand-cloud: #{$brand-cloud};
+  --brand-enterprise: #{$brand-enterprise};
+  --brand-self-hosted: #{$brand-self-hosted};
+
+  // BIEL widget
+  --biel-primary-color: var(--text-link);
+  --biel-message-user-bg-color: var(--biel-message-biel-bg-color);
+  --biel-message-user-text-color: var(--biel-message-biel-text-color);
+  --biel-message-link-color: var(--text-link);
+  --biel-button-dark-bg-color: var(--text-link);
+  --biel-input-button-bg-color: var(--text-link);
+  --biel-input-button-hover-bg-color: var(--biel-input-button-bg-color);
+  --biel-button-border-radius: 4px;
+  --biel-button-padding: 12px 15px;
+  --biel-font-family: var(--font-family);
+  --biel-search-filter-selected-bg-color: var(--text-link);
+  --biel-search-button-border-radius: #{$border-radius} !important;
+  --biel-search-button-padding: 8px 20px;
+  --biel-search-button-text-display: block !important;
+  --biel-search-button-icon-margin-right: 5px !important;
+  --biel-bot-content-z-index: 1001;
+  --biel-search-content-z-index: 1001;
+  --biel-search-body-max-height: 400px;
+  --biel-search-content-max-height: 90vh;
+  --biel-search-button-max-width: -webkit-fill-available;
+}
+
+// Dark mode overrides — agora handles color tokens via [data-theme="dark"],
+// so here we only need sphinx-specific vars not covered by agora.
+.dark, [data-theme="dark"] {
+  --navigation-bg: var(--bg-surface);
+  --logo-url: "../img/logo-scylla-horizontal-light.svg";
+
+  --brand-product: var(--color-gray-800);
+  --brand-text: var(--color-gray-100);
+
+  --biel-primary-color: var(--color-primary-400);
+  --biel-button-dark-bg-color: var(--color-primary-400);
+  --biel-input-button-bg-color: var(--color-primary-400);
+  --biel-search-button-bg-color: transparent;
+  --biel-search-filter-selected-bg-color: var(--color-primary-400);
+  --biel-search-result-mark-color: var(--color-primary-400);
+  --biel-search-button-border-color: #fff;
+  --biel-message-user-bg-color: var(--biel-message-biel-bg-color);
+  --biel-message-user-text-color: var(--biel-message-biel-text-color);
+  --biel-input-button-hover-bg-color: var(--biel-input-button-bg-color);
+  --biel-message-link-color: var(--text-link);
+  --biel-input-button-hover-border-color: var(--biel-input-button-hover-bg-color);
+}
+
+@each $key, $styles in $brand-colors {
+  .brand-#{$key} {
+    --brand-product: var(--brand-#{$key});
+    --brand-text: #{map.get($styles, text)};
   }
 
-  .dark {
-
-    --primary: #{$primary};
-    --secondary: #{$secondary};
-    --success: #{$success};
-    --info: #{$info};
-    --warning: #{$warning};
-    --danger: #{$danger};
-
-    --link-color: #{$primary};
-    --link-color-hover: #{$primary};
-    --text-color: var(--gray-200);
-    --code-color: var(--gray-200);
-    --text-emphasis: var(--white);
-    --text-muted: var(--gray-400);
-    --border-color: var(--gray-800);
-    --header-border: #4458A3;
-    --alert-color: #{$alert-color};
-
-    --bg-color: var(--black);
-    --well-bg: #1E2031;
-    --navigation-bg: #1E2031;
-    --card-bg: var(--gray-950);
-    --admonition: var(--gray-400);
-    --logo-url: "../img/logo-scylla-horizontal-light.svg";
-
-    --brand-product: #{$gray-800};
-    --brand-text: #{$gray-100};
-
-    --biel-primary-color: #{$primary};
-    --biel-button-dark-bg-color: #{$primary};
-    --biel-input-button-bg-color: #{$primary};
-    --biel-bot-content-z-index: 1001;
-    --biel-search-content-z-index: 1001;
-    --biel-search-button-bg-color: transparent;
-    --biel-search-filter-selected-bg-color: #{$primary};
-    --biel-search-result-mark-color: #{$primary};
-    --biel-search-button-border-color: #fff;
-    --biel-message-user-bg-color: var(--biel-message-biel-bg-color);
-    --biel-message-user-text-color: var(--biel-message-biel-text-color);
-    --biel-input-button-hover-bg-color: var(--biel-input-button-bg-color);
-    --biel-message-link-color: var(--link-color);
-    --biel-input-button-hover-border-color: var(--biel-input-button-hover-bg-color);
+  .text-brand-#{$key} {
+    color: map.get($styles, text);
   }
 
-  @each $key, $styles in $brand-colors {
-    .brand-#{$key} {
-      --brand-product: var(--brand-#{$key});
-      --brand-text: #{map.get($styles, text)};
-    }
-
-    .text-brand-#{$key} {
-      color: map.get($styles, text);
-    }
-
-    .highlight .hll {
-      color: var(--black);
-    }
-
-    .bg-brand-#{$key} {
-      background-color: map.get($styles, bg);
-    }
+  .highlight .hll {
+    color: var(--color-black);
   }
 
-  @media (min-width: 1024px) {
-    :root {
-      --biel-search-button-max-width: 100%;
-    }
+  .bg-brand-#{$key} {
+    background-color: map.get($styles, bg);
   }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --biel-search-button-max-width: 100%;
+  }
+}
